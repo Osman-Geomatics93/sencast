@@ -1,0 +1,19 @@
+FROM continuumio/miniconda3:latest
+
+WORKDIR /sencast
+
+# Copy environment file and create conda env
+COPY sencast.yml .
+RUN conda env create -f sencast.yml
+
+# Activate sencast env and install API dependencies
+SHELL ["conda", "run", "-n", "sencast", "/bin/bash", "-c"]
+RUN pip install fastapi uvicorn[standard] sqlalchemy pydantic-settings websockets python-multipart httpx apscheduler pystac
+
+# Copy all source
+COPY . .
+
+EXPOSE 8000
+
+ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "sencast"]
+CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000"]

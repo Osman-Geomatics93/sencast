@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/sencast
+      - /DIAS:/DIAS
+    environment:
+      - SENCAST_DATABASE_URL=sqlite:///./sencast_api.db
+      - SENCAST_SENCAST_ROOT=/sencast
+      - SENCAST_CORS_ORIGINS=["http://localhost:3000"]
+    command: uvicorn api.app:app --host 0.0.0.0 --port 8000 --reload
+    working_dir: /sencast
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
