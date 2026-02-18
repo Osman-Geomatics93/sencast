@@ -25,7 +25,10 @@ async def create_and_start_job(
     db: Session = Depends(get_db),
     _=Depends(verify_api_key),
 ):
-    job = create_job(db, request)
+    try:
+        job = create_job(db, request)
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(status_code=422, detail=str(e))
     # Start the job asynchronously
     asyncio.create_task(run_job_async(SessionLocal, job.id))
     db.refresh(job)

@@ -25,8 +25,8 @@ def get_download_requests(auth, start_date, end_date, sensor, resolution, wkt, e
         satellite = "PACE"
     else:
         raise ValueError("No id defined for sensor: {}".format(sensor))
-    start = datetime.fromisoformat(start_date)
-    end = datetime.fromisoformat(end_date)
+    start = datetime.fromisoformat(start_date.replace("Z", "+00:00"))
+    end = datetime.fromisoformat(end_date.replace("Z", "+00:00"))
     if start > end:
         raise ValueError("Start date must be greater than end date")
     bounds = wkt_to_bounds(wkt)

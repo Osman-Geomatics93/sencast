@@ -32,8 +32,8 @@ token_address = 'https://identity.cloudferro.com/auth/realms/Creodias-new/protoc
 bucket_address = "https://eodata.cloudferro.com"
 
 def get_download_requests(auth, start_date, end_date, sensor, resolution, wkt, env):
-    start = datetime.fromisoformat(start_date)
-    end = datetime.fromisoformat(end_date)
+    start = datetime.fromisoformat(start_date.replace("Z", "+00:00"))
+    end = datetime.fromisoformat(end_date.replace("Z", "+00:00"))
     if start > end:
         raise ValueError("Start date must be greater than end date")
     query = "?$filter=((ContentDate/Start ge {} and ContentDate/Start le {}) and (Online eq true) and (OData.CSC.Intersects(Footprint=geography'SRID=4326;{}')) and (((((((Attributes/OData.CSC.StringAttribute/any(i0:i0/Name eq 'productType' and i0/Value eq '{}')))) and (Collection/Name eq '{}'))))))&$expand=Attributes&$top={}"

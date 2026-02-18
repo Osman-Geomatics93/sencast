@@ -59,7 +59,8 @@ def start_job(db: Session, job_id: str):
         raise ValueError(f"Job {job_id} is not pending (status: {job.status})")
 
     main_py = os.path.join(settings.sencast_root, "main.py")
-    cmd = [sys.executable, "-u", main_py, "-p", job.params_file]
+    python_exe = settings.python_path
+    cmd = [python_exe, "-u", main_py, "-p", job.params_file]
     if job.env_file:
         cmd.extend(["-e", job.env_file])
 

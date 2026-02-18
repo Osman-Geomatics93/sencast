@@ -474,7 +474,7 @@ def copy_band(src, dst, band_name):
 
 
 def create_band(dst, band_name, band_unit, valid_pixel_expression):
-    b = dst.createVariable(band_name, 'f', dimensions=('lat', 'lon'), fill_value=np.NaN, compression='zlib',
+    b = dst.createVariable(band_name, 'f', dimensions=('lat', 'lon'), fill_value=np.nan, compression='zlib',
                            complevel=6)
     b.units = band_unit
     if valid_pixel_expression:

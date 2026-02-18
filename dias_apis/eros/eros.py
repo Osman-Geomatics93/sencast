@@ -25,8 +25,8 @@ service_url = "https://m2m.cr.usgs.gov/api/api/json/stable/{}"
 
 
 def get_download_requests(auth, start_date, end_date, sensor, resolution, wkt, env):
-    start = datetime.fromisoformat(start_date)
-    end = datetime.fromisoformat(end_date)
+    start = datetime.fromisoformat(start_date.replace("Z", "+00:00"))
+    end = datetime.fromisoformat(end_date.replace("Z", "+00:00"))
     if start > end:
         raise ValueError("Start date must be greater than end date")
     max_records = 50000

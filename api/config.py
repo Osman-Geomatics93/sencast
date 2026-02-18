@@ -1,4 +1,5 @@
 import os
+import sys
 from typing import List
 
 from pydantic_settings import BaseSettings
@@ -11,6 +12,7 @@ class Settings(BaseSettings):
     api_key: str = ""
     api_jobs_dir: str = "api_jobs"
     cors_origins: List[str] = ["http://localhost:3000", "http://localhost:5173"]
+    python_path: str = sys.executable
     webhook_max_failures: int = 5
     webhook_timeout: int = 10
 
